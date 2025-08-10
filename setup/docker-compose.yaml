@@ -10,7 +10,6 @@ volumes:
 
 services:
   jenkins: 
-    image: jenkins/jenkins 
     build:
       context: .
       dockerfile: Dockerfile
@@ -33,10 +32,6 @@ services:
 
   docker:
     image: docker:dind
-    ports:
-      - 2376:2376
-      - 5000:5000
-      - 5001:5001
     environment:
       - DOCKER_TLS_CERTDIR=/certs
     networks:
@@ -44,6 +39,8 @@ services:
     privileged: true
     hostname: docker
     restart: always
+    expose:
+      - "2376"
     volumes:
       - jenkins-docker-certs:/certs/client
       - jenkins-data:/var/jenkins_home
